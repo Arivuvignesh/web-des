@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Travel Booking | Sign In</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0; padding: 0;
+    font-family: 'Poppins', sans-serif;
+  }
+  body {
+    background: #e3f2fd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  .container {
+    background: #fff;
+    padding: 40px 30px;
+    border-radius: 12px;
+    width: 420px;
+    box-shadow: 0 10px 30px rgba(42,93,132,0.15);
+  }
+  h2 {
+    text-align: center;
+    color: #2a5d84;
+    margin-bottom: 25px;
+    font-weight: 700;
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  label {
+    font-weight: 600;
+    color: #333;
+    font-size: 0.9rem;
+  }
+  input[type="email"],
+  input[type="password"],
+  input[type="text"],
+  input[type="file"] {
+    padding: 12px 15px;
+    border: 1.8px solid #b0bec5;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+  }
+  input[type="email"]:focus,
+  input[type="password"]:focus,
+  input[type="text"]:focus,
+  input[type="file"]:focus {
+    border-color: #2a5d84;
+    outline: none;
+  }
+  .user-type {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    font-weight: 600;
+    color: #555;
+  }
+  .user-type label {
+    cursor: pointer;
+  }
+  .owner-fields {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+  }
+  button {
+    background: #2a5d84;
+    color: #fff;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  button:hover {
+    background: #1d3a5a;
+  }
+  p.signup {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.9rem;
+  }
+  p.signup a {
+    color: #2a5d84;
+    text-decoration: none;
+  }
+  @media (max-width: 460px) {
+    .container {
+      width: 100%;
+      padding: 30px 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Sign In</h2>
+
+  <form id="signInForm" enctype="multipart/form-data" novalidate>
+    <div class="user-type">
+      <label><input type="radio" name="userType" value="consumer" checked /> Consumer</label>
+      <label><input type="radio" name="userType" value="owner" /> Owner</label>
+    </div>
+
+    <label for="email">Email address</label>
+    <input type="email" id="email" name="email" placeholder="you@example.com" required />
+
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" placeholder="********" required />
+
+    <div class="owner-fields" id="ownerFields">
+      <label for="ownerName">Full Name</label>
+      <input type="text" id="ownerName" name="ownerName" placeholder="Your full name" />
+
+      <label for="aadharNumber">Aadhar Card Number</label>
+      <input type="text" id="aadharNumber" name="aadharNumber" placeholder="1234-5678-9012" maxlength="14" />
+
+      <label for="aadharFile">Upload Aadhar Card (Image/PDF)</label>
+      <input type="file" id="aadharFile" name="aadharFile" accept=".jpg,.jpeg,.png,.pdf" />
+
+      <label for="rcFile">Upload RC Book (Image/PDF)</label>
+      <input type="file" id="rcFile" name="rcFile" accept=".jpg,.jpeg,.png,.pdf" />
+
+      <label for="vehicleImage">Upload Vehicle Image</label>
+      <input type="file" id="vehicleImage" name="vehicleImage" accept="image/*" />
+    </div>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <p class="signup">Don't have an account? <a href="login.html">Sign up here</a></p>
+</div>
+
+<script>
+  const radios = document.querySelectorAll('input[name="userType"]');
+  const ownerFields = document.getElementById('ownerFields');
+
+  radios.forEach(radio => {
+    radio.addEventListener('change', () => {
+      if (radio.value === 'owner' && radio.checked) {
+        ownerFields.style.display = 'flex';
+        // make owner fields required
+        document.getElementById('ownerName').required = true;
+        document.getElementById('aadharNumber').required = true;
+        document.getElementById('aadharFile').required = true;
+        document.getElementById('rcFile').required = true;
+        document.getElementById('vehicleImage').required = true;
+      } else {
+        ownerFields.style.display = 'none';
+        // remove required from owner fields
+        document.getElementById('ownerName').required = false;
+        document.getElementById('aadharNumber').required = false;
+        document.getElementById('aadharFile').required = false;
+        document.getElementById('rcFile').required = false;
+        document.getElementById('vehicleImage').required = false;
+      }
+    });
+  });
+
+  document.getElementById('signInForm').addEventListener('submit', e => {
+    e.preventDefault();
+    alert('Form submitted! You can now handle this data in backend.');
+  });
+</script>
+
+</body>
+</html>

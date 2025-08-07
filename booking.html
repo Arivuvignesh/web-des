@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Book Vehicle | TravelBook</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f0f4f8;
+    padding: 40px 20px;
+  }
+  .container {
+    max-width: 460px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(42,93,132,0.12);
+  }
+  h2 {
+    color: #2a5d84;
+    margin-bottom: 25px;
+    text-align: center;
+  }
+  label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: block;
+    color: #222;
+  }
+  input, select {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border: 1.8px solid #b0bec5;
+    border-radius: 8px;
+    font-size: 1rem;
+  }
+  input[type="date"] {
+    cursor: pointer;
+  }
+  button {
+    background: #2a5d84;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    width: 100%;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  button:hover {
+    background: #1d3a5a;
+  }
+  .error-msg {
+    color: #d32f2f;
+    margin-bottom: 15px;
+    font-weight: 700;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Book Your Vehicle</h2>
+  <div id="vehicleInfo" style="text-align:center; margin-bottom: 20px; font-weight: 600; font-size: 1.2rem; color: #138496;">
+    Loading vehicle details...
+  </div>
+  
+  <form id="bookingForm">
+    <label for="pickup">Pickup Location</label>
+    <input type="text" id="pickup" name="pickup" placeholder="Where are you?" required />
+
+    <label for="destination">Destination</label>
+    <input type="text" id="destination" name="destination" placeholder="Where to?" required />
+
+    <label for="travelDate">Travel Date</label>
+    <input type="date" id="travelDate" name="travelDate" required min="" />
+
+    <div class="error-msg" id="errorMsg"></div>
+
+    <button type="submit">Check Availability & Next</button>
+  </form>
+</div>
+
+<script>
+  // Parse URL parameters to get vehicle info
+  const params = new URLSearchParams(window.location.search);
+  const vehicleName = params.get('name') || "Unknown Vehicle";
+  const vehiclePrice = parseFloat(params.get('price')) || 0;
+
+  const vehicleInfoDiv = document.getElementById('vehicleInfo');
+  vehicleInfoDiv.textContent = `Vehicle: ${vehicleName} — Base Price: $${vehiclePrice.toFixed(2)} / day`;
+
+  // Set min date to today for travel date input
+  const travelDateInput = document.getElementById('travelDate');
+  const today = new Date().toISOString().split('T')[0];
+  travelDateInput.min = today;
+
+  // Dummy booked dates data (simulate booked dates for this vehicle)
+  // Normally you'd fetch from server or database
+  const bookedDates = [
+    '2025-08-20',
+    '2025-08-25',
+    '2025-09-01'
+  ];
+
+  // Simulate price calculation based on "distance"
+  // For demo, we use a fixed multiplier per char count difference of pickup/destination (just a dummy)
+  function calculatePrice(basePrice, pickup, destination) {
+    // Fake distance factor based on length difference of strings
+    const distanceFactor = Math.abs(pickup.length - destination.length) + 1;
+    return basePrice * distanceFactor;
+  }
+
+  const form = document.getElementById('bookingForm');
+  const errorMsg = document.getElementById('errorMsg');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    errorMsg.textContent = '';
+
+    const pickup = form.pickup.value.trim();
+    const destination = form.destination.value.trim();
+    const travelDate = form.travelDate.value;
+
+    if (!pickup || !destination || !travelDate) {
+      errorMsg.textContent = 'Please fill all fields.';
+      return;
+    }
+
+    // Check if date already booked
+    if (bookedDates.includes(travelDate)) {
+      errorMsg.textContent = 'This date is not available. Please select another date.';
+      return;
+    }
+
+    // Calculate price
+    const totalPrice = calculatePrice(vehiclePrice, pickup, destination);
+
+    // Save booking info to sessionStorage to pass to payment page
+    const bookingData = {
+      vehicleName,
+      pickup,
+      destination,
+      travelDate,
+      totalPrice: totalPrice.toFixed(2)
+    };
+    sessionStorage.setItem('bookingData', JSON.stringify(bookingData));
+
+    // Redirect to payment page
+    window.location.href = 'payment.html';
+  });
+</script>
+
+</body>
+</html>

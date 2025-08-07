@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Payment | TravelBook</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f0f4f8;
+    padding: 40px 20px;
+  }
+  .container {
+    max-width: 460px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(42,93,132,0.12);
+    text-align: center;
+  }
+  h2 {
+    color: #2a5d84;
+    margin-bottom: 25px;
+  }
+  .summary {
+    text-align: left;
+    margin-bottom: 30px;
+    font-weight: 600;
+    color: #333;
+  }
+  .summary p {
+    margin-bottom: 12px;
+  }
+  label {
+    display: block;
+    font-weight: 600;
+    margin-top: 15px;
+    margin-bottom: 8px;
+    text-align: left;
+  }
+  select, input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.8px solid #b0bec5;
+    border-radius: 8px;
+    font-size: 1rem;
+    box-sizing: border-box;
+  }
+  button {
+    background: #138496;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    width: 100%;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-top: 30px;
+  }
+  button:hover {
+    background: #0e656d;
+  }
+  .payment-fields {
+    margin-top: 15px;
+    text-align: left;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Payment</h2>
+  <div class="summary" id="summary">
+    Loading booking details...
+  </div>
+
+  <label for="paymentMethod">Select Payment Method</label>
+  <select id="paymentMethod" required>
+    <option value="" disabled selected>-- Choose Payment Method --</option>
+    <option value="upi">UPI</option>
+    <option value="card">Card</option>
+    <option value="wallet">Wallet</option>
+  </select>
+
+  <form id="paymentForm" class="payment-fields" style="display:none;">
+    <!-- dynamic payment inputs go here -->
+  </form>
+
+  <button id="payBtn" disabled>Pay Now</button>
+</div>
+
+<script>
+  // Load booking data from sessionStorage
+  const bookingData = JSON.parse(sessionStorage.getItem('bookingData'));
+
+  const summaryDiv = document.getElementById('summary');
+  const payBtn = document.getElementById('payBtn');
+  const paymentMethodSelect = document.getElementById('paymentMethod');
+  const paymentForm = document.getElementById('paymentForm');
+
+  if (!bookingData) {
+    summaryDiv.textContent = 'No booking data found. Please start your booking from the home page.';
+    payBtn.disabled = true;
+    paymentMethodSelect.disabled = true;
+  } else {
+    summaryDiv.innerHTML = `
+      <p><strong>Vehicle:</strong> ${bookingData.vehicleName}</p>
+      <p><strong>Pickup Location:</strong> ${bookingData.pickup}</p>
+      <p><strong>Destination:</strong> ${bookingData.destination}</p>
+      <p><strong>Travel Date:</strong> ${bookingData.travelDate}</p>
+      <p><strong>Total Price:</strong> $${bookingData.totalPrice}</p>
+    `;
+  }
+
+  // Listen for payment method change
+  paymentMethodSelect.addEventListener('change', (e) => {
+    const method = e.target.value;
+    payBtn.disabled = false;
+    paymentForm.style.display = 'block';
+    paymentForm.innerHTML = ''; // clear previous inputs
+
+    if (method === 'upi') {
+      paymentForm.innerHTML = `
+        <label for="upiId">Enter UPI ID</label>
+        <input type="text" id="upiId" name="upiId" placeholder="example@bank" required />
+      `;
+    } else if (method === 'card') {
+      paymentForm.innerHTML = `
+        <label for="cardNumber">Card Number</label>
+        <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required />
+
+        <label for="expiry">Expiry Date</label>
+        <input type="month" id="expiry" name="expiry" required />
+
+        <label for="cvv">CVV</label>
+        <input type="password" id="cvv" name="cvv" maxlength="4" placeholder="123" required />
+      `;
+    } else if (method === 'wallet') {
+      paymentForm.innerHTML = `
+        <label for="walletId">Wallet ID / Number</label>
+        <input type="text" id="walletId" name="walletId" placeholder="Enter wallet number or email" required />
+      `;
+    } else {
+      paymentForm.style.display = 'none';
+      payBtn.disabled = true;
+    }
+  });
+
+  payBtn.addEventListener('click', () => {
+    // Simple validation before "processing"
+    const method = paymentMethodSelect.value;
+    if (!method) {
+      alert('Please select a payment method.');
+      return;
+    }
+
+    const inputs = paymentForm.querySelectorAll('input');
+    for (const input of inputs) {
+      if (!input.value.trim()) {
+        alert('Please fill all payment fields.');
+        input.focus();
+        return;
+      }
+    }
+
+    alert('Payment processed successfully! Thank you for booking with TravelBook.');
+
+    // Clear booking data and redirect home or to booking confirmation page
+    sessionStorage.removeItem('bookingData');
+    window.location.href = 'index.html';
+  });
+</script>
+
+</body>
+</html>

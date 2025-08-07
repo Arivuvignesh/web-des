@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Travel Booking | Login</title>
+
+<style>
+  /* Reset and base */
+  * {
+    box-sizing: border-box;
+    margin: 0; padding: 0;
+    font-family: 'Poppins', sans-serif;
+  }
+  body {
+    background: #e3f2fd;
+    color: #222;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  a {
+    text-decoration: none;
+    color: #2a5d84;
+  }
+  /* Login container */
+  .login-container {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(42,93,132,0.15);
+    width: 380px;
+    max-width: 100%;
+    padding: 40px 30px;
+  }
+  h2 {
+    margin-bottom: 25px;
+    color: #2a5d84;
+    font-weight: 700;
+    text-align: center;
+  }
+  /* Form */
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    color: #333;
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  select {
+    padding: 12px 15px;
+    border: 1.8px solid #b0bec5;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+  }
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  input[type="password"]:focus,
+  select:focus {
+    border-color: #2a5d84;
+    outline: none;
+  }
+  .btn-login {
+    background: #2a5d84;
+    color: white;
+    padding: 14px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  .btn-login:hover {
+    background: #1d3a5a;
+  }
+  /* User type toggle */
+  .user-type {
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #555;
+    display: flex;
+    gap: 10px;
+  }
+  .user-type label {
+    cursor: pointer;
+  }
+  /* Link */
+  .signup-text {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+  /* Responsive */
+  @media (max-width: 420px) {
+    .login-container {
+      padding: 30px 20px;
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="login-container">
+  <h2>Login to TravelBook</h2>
+
+  <form>
+    <div class="user-type">
+      <label><input type="radio" name="userType" value="consumer" checked /> Consumer</label>
+      <label><input type="radio" name="userType" value="owner" /> Owner</label>
+    </div>
+
+    <label for="email">Email Address</label>
+    <input type="email" id="email" placeholder="you@example.com" required />
+
+    <label for="password">Password</label>
+    <input type="password" id="password" placeholder="********" required />
+
+    <button type="submit" class="btn-login">Login</button>
+  </form>
+
+  <p class="signup-text">Don't have an account? <a href="signin.html">Sign up here</a></p>
+</div>
+
+</body>
+</html>
